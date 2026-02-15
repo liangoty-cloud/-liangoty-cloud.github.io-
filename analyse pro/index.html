@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <nav>
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#presentation" class="nav-link">Présentation</a></li>
+                <li><a href="#analyse" class="nav-link">Analyse</a></li>
+                <li><a href="#resultats" class="nav-link">Résultats Clés</a></li>
+                <li><a href="#actions" class="nav-link">Actions Proposées</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section Accueil -->
+    <section id="accueil" class="section">
+        <div class="container">
+            <h1>“Quand les chiffres racontent les réponses aux questions du quotidien ! ”</h1>
+            <div class="accueil-content">
+                <p>
+                    Par curiosité et par intérêt personnel, j’ai choisi d’analyser un jeu de données afin de mieux comprendre certaines tendances de la vie quotidienne. Selon moi, ces analyses permettent de dégager des conclusions claires et facilement interprétables. Sur ce site, je présente les données, les principaux résultats et les étapes de mon analyse
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Présentation -->
+    <section id="presentation" class="section">
+        <div class="container">
+            <h2>Présentation du Projet</h2>
+            <div class="cards-container">
+                <!-- Carte Contexte -->
+                <div class="card">
+                    <div class="card-front">
+                        <h3>Contexte</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3>Contexte</h3>
+                        <p>Au sein d’une classe, voire à l’échelle générale, les résultats des élèves diffèrent : certains affichent régulièrement des performances supérieures à celles de leurs camarades</p>
+                    </div>
+                </div>
+
+                <!-- Carte Objectif -->
+                <div class="card">
+                    <div class="card-front">
+                        <h3>Objectif</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3>Objectif</h3>
+                        <p>L’objectif de cette analyse est de formuler des hypothèses permettant de comprendre pourquoi certains élèves obtiennent systématiquement de meilleurs résultats que d’autres.</p>
+                    </div>
+                </div>
+
+                <!-- Carte Outils -->
+                <div class="card">
+                    <div class="card-front">
+                        <h3>Outils</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3>Outils</h3>
+                        <p>Cette analyse a été réalisée avec Python, en utilisant pandas pour le traitement des données et matplotlib pour les visualisations.</p>
+                    </div>
+                </div>
+
+                <!-- Carte Télécharger Dataset -->
+                <div class="card download-card">
+                    <div class="card-front">
+                        <h3>Dataset</h3>
+                    </div>
+                    <div class="card-back">
+                        <h3>Télécharger le Dataset</h3>
+                        <p>Cliquez sur le bouton ci-dessous pour télécharger le fichier de données utilisé.</p>
+                        <a href="StudentsPerformance.csv" download class="download-btn">Télécharger CSV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Analyse -->
+<section id="analyse" class="section">
+    <div class="container">
+        <h2 class="section-title">Analyse</h2>
+        <p class="section-subtitle">Analyse des facteurs influençant la performance scolaire des élèves
+        <!-- 1. EXPLORATION -->
+        <div class="analyse-partie">
+            <div class="partie-header">
+                <div class="partie-numero">01</div>
+                <h3 class="partie-titre">Exploration des données</h3>
+            </div>
+            <p class="partie-description">
+                Phase initiale de découverte du jeu de données : l’exploration des données a consisté à examiner les colonnes du dataset et vérifier la qualité des informations. 
+            </p>
+            
+            <div class="images-grid">
+                <!-- Image 1 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="./explo1.png" alt="Aperçu des données">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Le dataset StudentsPerformance.csv est chargé dans un DataFrame pandas nommé df. Affichage des 5 premieres lignes.On peut voir 8 colonnes : le genre, race/ethnicity,parental level of education, lunch, test preparation course , math score, reading score, writing score </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 2 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="explo2.png" alt="Structure des données">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>aucun doublon détecté, ce qui signifie que chaque ligne représente un élève unique.Il ya 1000 éleves présentés et toutes les colonnes sont complètes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- 2. NETTOYAGE -->
+        <div class="analyse-partie">
+            <div class="partie-header">
+                <div class="partie-numero">02</div>
+                <h3 class="partie-titre">Nettoyage des données</h3>
+            </div>
+            <p class="partie-description">
+                Traitement des valeurs manquantes, 
+            gestion des outliers et correction des incohérences.
+            Cependant , pour ce cas , aucune valeur manquante ou aberrante détectée ; le DataFrame est prêt à l’usage.
+            </p>
+            
+            <div class="images-grid">
+                <!-- Image 1 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="valeurmiss.png" alt="Valeurs manquantes">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>il n’y a aucune valeur manquante dans le DataFrame : toutes les cellules sont remplies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 2 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="unik.png" alt="Valeurs uniques">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>gender a 2 valeurs uniques, lunch en a 2, et les scores en ont beaucoup plus, tandis que df['colonne'].unique() liste exactement quelles sont ces valeurs uniques pour une colonne donnée, comme ['female', 'male'] pour gender ou ['none', 'completed'] pour test preparation course</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3. ANALYSE DESCRIPTIVE ET VISUALISATION -->
+        <div class="analyse-partie">
+            <div class="partie-header">
+                <div class="partie-numero">03</div>
+                <h3 class="partie-titre">Analyse descriptive et visualisation</h3>
+            </div>
+            <p class="partie-description">
+                Analyse approfondie des données et création de visualisations pour 
+                révéler les tendances, corrélations et patterns significatifs.
+            </p>
+            
+            <div class="images-grid">
+                <!-- Image 1 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="describe.png" alt="Distribution des variables">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Chaque éleve a une note en mathématiques , lecture et rédaction. La moyenne en lecture est plus élevée et celle en mathématique est la plus basse.Les notes en rédactions sont très étalées de la moyenne.Le minimum en mathématiques peut atteindre 0/100 tandis qu'en lecture elle est de 17/100. Certains élevent arrivent tout de meme à avoir 100/100 dans les 3 modules.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+               
+                
+                <!-- Image 3 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="score.png" alt="Scores">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Visuellement plusieurs éleves ont des resultats moyens en mathématiques. La plupart des élèves sont à l'aise pour rédiger.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 4 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse3.png" alt="Analyse 3">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les filles ont un score moyen plus élevé que les garcons avec un écart de 3.732015</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 5 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse 6.png" alt="Analyse 6">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les élèves ayant préparé le test avec un cours de préparation au test  ont une meilleure moyenne . Une différence de 7.63 est remarquable.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 6 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="anabis11.png" alt="Analyse bis 11">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>10 filles de plus par rapport aux garcons suivent les cours pour préparer les tests.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 7 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse 11.png" alt="Analyse 11">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>différence remarquable par rapport au genre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 8 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse7.png" alt="Analyse 7">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>les garcons ont une moyenne en mathématiques plus élevés que les filles , un écart de 5.09</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 9 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse8.png" alt="Analyse 8">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les filles ont une meilleure moyenne en lecture que les garcons avec une différence de 7.13</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 10 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse9.png" alt="Analyse 9">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les filles ont une moyenne en rédaction supérieure de 9,15 points, un écart nettement plus important que celui observé pour la lecture et les mathématiques.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 11 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse4.png" alt="Analyse 4">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>le groupe ethnique E a un score moyen plus élevé par rapport aux autres groupes éthniques.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 12 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse5.png" alt="Analyse 5">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les élèves bénéficiant de repas gratuis ou à prix réduit ont un score moyen moins élevé par rapports aux élèves payavnt le prix standard pour le déjeuner.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 13 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="anabis12.png" alt="Analyse bis 12">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les élèves dont les parents ont obtenu un diplome de master ont de résultats plus élevés</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 14 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse12.png" alt="Analyse 12">
+                        
+                    </div>
+                </div>
+                
+                <!-- Image 15 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="ana13bis.png" alt="Analyse 13 bis">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Environ 43 % des élèves dont les parents ont un faible niveau d’études secondaires ont suivi les cours préparatoires avant les tests, ce qui constitue le taux de participation le plus élevé parmi tous les groupes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 16 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse13.png" alt="Analyse 13">
+                        
+                    </div>
+                </div>
+                
+                <!-- Image 17 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="ana14bis.png" alt="Analyse 14 bis">
+                        <div class="image-overlay">
+                            <div class="overlay-content">
+                                <p>Les niveaux “some high school” et “high school” ont les scores les plus bas dans toutes les matières.
+Les niveaux “bachelor’s degree” et “master’s degree” ont les scores les plus élevés dans toutes les matières.
+Les niveaux “some college” et “associate’s degree” se situent entre ces extrêmes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 18 -->
+                <div class="image-item">
+                    <div class="image-wrapper">
+                        <img src="analyse14.png" alt="Analyse 14">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Section Résultats Clés -->
+    <section id="resultats" class="section">
+        <div class="container">
+            <h2>Résultats Clés</h2>
+            <div class="content-box">
+                <p>L'analyse des résultats en mathématiques , lecture et rédaction montre des différences entre élèves selon plusieurs facteurs , 
+                    notamment le genre,le niveau d'éducation des parents , la préparation aux tests ainsi que le contexte 
+                    socio-économique. <br> Pour commencer ,la performance scolaire varie selon les matières.Une difficulté importante en mathématique est observée avec une moyenne plus fqibles ainsi qu'un écart important entre
+                    les élèves,la matiere est donc notée plus complexe , les élèves ont besoin de soutien.De plus, ils montrent de meilleures performances en lecture et rédaction
+                    résultant d'une pratique quotidienne. <br> De plus, les facteurs individuels influencent la performance. En effet, les filles sont meilleurs en lecture et rédaction tandis que les 
+                    garcons sont légèrement meilleurs en mathématiques car les filles sont meilleures en lecture et en rédaction car elles développent souvent plus tôt des compétences linguistiques et lisent davantage, ce qui renforce leur vocabulaire et leur expression écrite. Les garçons réussissent mieux en mathématiques, probablement en raison d’un intérêt plus marqué pour les activités logiques et analytiques
+                    De meme, il est important de préparer les tests.Les élèves ayant suivi une préparation ont de meilleurs résultats.
+                    Cela s'explique par une améliorationn des compétences ainsi que la confiance .<br>
+                    Dans un autre ordre d'idée,le niveau d’éducation des parents influence fortement les résultats scolaires. 
+                    En effet, les élèves dont les parents possèdent un diplôme universitaire,
+                     notamment un bachelor ou un master, obtiennent les meilleurs scores dans toutes les matières. 
+                    Cela peut s’expliquer par un meilleur accompagnement, un suivi scolaire plus régulier et une plus grande valorisation de l’éducation au sein de la famille. À l’inverse, les élèves dont les parents ont un faible niveau d’éducation,
+                     comme « some high school » ou « high school », obtiennent des scores plus faibles, malgré une forte participation aux cours préparatoires. <br>
+                    En outre , Les élèves qui bénéficient de repas gratuits ou à prix réduit ont souvent des scores plus faibles. Cependant, cela ne signifie pas que les repas ne sont pas assez nutritifs, 
+                    car les repas scolaires respectent des normes nutritionnelles. En réalité, ce facteur reflète surtout la situation socio-économique de la famille. 
+                    En effet, ces élèves peuvent avoir moins de ressources éducatives, moins de soutien scolaire, ou un environnement moins favorable aux études.
+                    L’origine ethnique constitue également un facteur influençant la performance des élèves. En effet, les élèves appartenant au groupe ethnique E présentent les scores moyens les plus élevés par rapport aux autres groupes. 
+                    Cela peut s’expliquer par plusieurs hypothèses, notamment un environnement familial plus favorable à l’apprentissage,
+                     une plus grande valorisation de l’éducation,
+                    ou encore un meilleur accès aux ressources éducatives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Actions Proposées -->
+    <section id="actions" class="section">
+        <div class="container">
+            <h2>Actions Proposées</h2>
+            <div class="content-box">
+             <ul>
+                <li>Renforcer le soutien en mathématiques, notamment pour les élèves en difficulté, en proposant des cours de rattrapage et un accompagnement personnalisé.</li>
+                <li>Encourager davantage d’élèves à suivre des cours de préparation aux tests</li>
+                <li>Mettre en place des programmes de tutorat scolaire</li>
+                <li>Sensibiliser et impliquer davantage les parents dans le suivi scolaire de leurs enfants</li>
+                <li>Offrir un accès équitable aux ressources éducatives, comme des livres, des outils numériques et des espaces d’étude adaptés</li>
+                <li>Mettre en place un suivi individualisé des élèves en difficulté</li>
+                <li>Renforcer les programmes de lecture et de rédaction pour maintenir les bonnes performances observées</li>
+                <li>Encourager un environnement scolaire inclusif et motivant pour tous les élèves, indépendamment de leur genre, origine ou situation familiale</li>
+             </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2026 - Mes Analyses de Données</p>
+    </footer>
+     <!-- Script pour la compatibilité tactile mobile -->
+    <script>
+        // Gestion du tap/click sur les images pour afficher l'overlay sur mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageWrappers = document.querySelectorAll('.image-wrapper');
+            
+            imageWrappers.forEach(wrapper => {
+                wrapper.addEventListener('click', function(e) {
+                    // Vérifier si on est sur un appareil tactile
+                    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+                        e.preventDefault();
+                        
+                        // Fermer tous les autres overlays
+                        imageWrappers.forEach(other => {
+                            if (other !== wrapper) {
+                                other.classList.remove('active');
+                            }
+                        });
+                        
+                        // Toggle l'overlay de l'image cliquée
+                        wrapper.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Fermer l'overlay si on clique en dehors
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.image-wrapper')) {
+                    imageWrappers.forEach(wrapper => {
+                        wrapper.classList.remove('active');
+                    });
+                }
+            });
+            
+            // Empêcher la fermeture quand on clique sur l'overlay lui-même
+            document.querySelectorAll('.image-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
